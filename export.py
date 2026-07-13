@@ -3,10 +3,12 @@ from bs4 import BeautifulSoup
 import pandas as pd
 from tqdm import tqdm
 import time
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 BASE_URL = "https://www.ef-robotics.de"
 BLOG_URL = f"{BASE_URL}/blog"
+IMAGE_DIR = Path("ef_robotics_blog_images")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0"
@@ -20,6 +22,35 @@ def fetch(url):
     r = session.get(url, timeout=30)
     r.raise_for_status()
     return r
+
+
+def safe_slug(value):
+    slug = "".join(ch if ch.isalnum() else "-" for ch in value.lower())
+    slug = "-".join(part for part in slug.split("-") if part)
+    return slug or "article"
+
+
+def image_extension_from_url(url):
+    path = urlparse(url).path.lower()
+    suffix = Path(path).suffix
+    if suffix in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}:
+        return suffix
+    return ".jpg"
+
+
+def download_image(url, title, index):
+    if not url:
+        return ""
+
+    IMAGE_DIR.mkdir(exist_ok=True)
+    filename = f"{index:03d}_{safe_slug(title)[:80]}{image_extension_from_url(url)}"
+    output_path = IMAGE_DIR / filename
+
+    if not output_path.exists():
+        r = fetch(url)
+        output_path.write_bytes(r.content)
+
+    return str(output_path)
 
 
 def is_article_url(href):
@@ -67,7 +98,7 @@ def get_article_links():
     return sorted(article_links)
 
 
-def extract_article(url):
+def extract_article(url, index):
 
     r = fetch(url)
 
@@ -119,6 +150,8 @@ def extract_article(url):
 
     content = "\n\n".join(body)
 
+    local_image_path = download_image(image, title or "article", index)
+
     return {
         "Title": title,
         "URL": url,
@@ -126,6 +159,7 @@ def extract_article(url):
         "Author": author,
         "Category": category,
         "Image URL": image,
+        "Image File": local_image_path,
         "Content": content
     }
 
@@ -140,10 +174,10 @@ def main():
 
     rows = []
 
-    for link in tqdm(links):
+    for index, link in enumerate(tqdm(links), start=1):
 
         try:
-            rows.append(extract_article(link))
+            rows.append(extract_article(link, index))
         except Exception as e:
             print(link, e)
 
