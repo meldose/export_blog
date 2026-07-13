@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Wie lang kann der L3 arbeiten, bevor er aufgeladen werden muss?",
+    "answer": "Der L3 hat eine Akkulaufzeit von 4 Stunden und braucht dann 2 Stunden um wieder voll aufzuladen."
+  },
+  {
+    "question": "Welche Tankkapazitäten hat der L3?",
+    "answer": "Der Reinigungsroboter L3 hat einen Frischwassertank von 4 Litern und einen Abwassertank von 3,5 Litern."
+  },
+  {
+    "question": "Kann der L3 autonom durch verschiedene Etagen fahren?",
+    "answer": "Ja, der L3 über einen unabhängigen Aufzug durch verschiedene Etagen arbeiten."
+  },
+  {
+    "question": "Wie funktioniert die Navigation des L3?",
+    "answer": "Der L3 nutzt eine Kombination aus LiDAR, Kameras und Ultraschallsensoren für präzise Navigation und Hindernisvermeidung."
+  },
+  {
+    "question": "Kann der L3 Staub und Müll erkennen?",
+    "answer": "Ja, der Reinigungsroboter EF Robotics L3 ist mit einer KI-basierten Müllerkennung ausgestattet, die seine Reinigungseffizienz optimiert."
+  },
+  {
+    "question": "Welche Reinigungskomponenten sind im L3 integriert?",
+    "answer": "Der L3 ist mit einer Seitenbürste, einer Rollbürste und einer Nasswischfunktion ausgestattet."
+  },
+  {
+    "question": "Eignet sich der L3 für den Einsatz in Hotels oder Bürogebäuden?",
+    "answer": "Ja, der L3 ist ideal für den Einsatz in Hotels, Bürogebäuden und anderen kommerziellen Umgebungen, in denen effiziente und leise Reinigung erforderlich ist."
+  },
+  {
+    "question": "Kann der L3 dabei helfen, Personalkosten zu senken?",
+    "answer": "Ja, der C3 übernimmt die Reinigung autonom, was den Bedarf an Reinigungspersonal reduziert und so langfristig Kosten spart. Außerdem ist er mit weniger als 8€ am Tag eine günstige Alternative."
+  },
+  {
+    "question": "Wie verbessert der L3 die Effizienz im Betrieb?",
+    "answer": "Der L3 reinigt autonom und kontinuierlich, ohne Pausen, wodurch er zeitintensive Aufgaben schneller erledigt und die Betriebseffizienz steigert."
+  },
+  {
+    "question": "Braucht es spezielles Personal, um den L3 zu bedienen?",
+    "answer": "Nein, der EF Robotics L3 lässt sich einfach über eine App steuern und benötigt keine spezielle Schulung. Er arbeitet weitgehend autonom."
+  },
+  {
+    "question": "Wie wirkt sich der L3 auf den Personalmangel aus?",
+    "answer": "Der L3 kann viele repetitive Reinigungsaufgaben übernehmen, was hilft, Personalmangel auszugleichen und das bestehende Personal für wertschöpfendere Tätigkeiten zu entlasten."
+  },
+  {
+    "question": "Haben Sie weitere Fragen?",
+    "answer": "Kontaktieren Sie uns – wir helfen gerne weiter und zeigen Ihnen, wie der EF Robotics L3 Ihr Unternehmen auf das nächste Level bringen kann!"
+  }
+]
